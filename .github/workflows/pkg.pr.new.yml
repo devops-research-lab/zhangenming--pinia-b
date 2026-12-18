@@ -1,25 +1,7 @@
 name: Publish Any Commit
-
-on:
-  pull_request:
-    branches: v2
-    paths-ignore:
-    - 'packages/docs/**'
-    - 'packages/playground/**'
-
-  push:
-    branches:
-    - '**'
-    tags:
-    - '!**'
-    paths-ignore:
-    - 'packages/docs/**'
-    - 'packages/playground/**'
-
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
@@ -30,12 +12,24 @@ jobs:
       with:
         node-version: lts/*
         cache: pnpm
-
     - name: Install
       run: pnpm install --frozen-lockfile
-
     - name: Build
       run: pnpm build
-
     - name: Release
       run: pnpm dlx pkg-pr-new publish --compact --pnpm './packages/*'
+'on':
+  pull_request:
+    branches: v2
+    paths-ignore:
+    - packages/docs/**
+    - packages/playground/**
+  push:
+    branches:
+    - '**'
+    tags:
+    - '!**'
+    paths-ignore:
+    - packages/docs/**
+    - packages/playground/**
+  workflow_dispatch: null
